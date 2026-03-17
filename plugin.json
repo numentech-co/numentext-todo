@@ -1,0 +1,12 @@
+{
+  "name": "todo",
+  "version": "0.1.0",
+  "description": "TODO/FIXME/BUG annotation scanner for NumenText",
+  "min_version": "1.0.0",
+  "commands": [
+    {"id": "todo.scan", "title": "Scan Annotations"}
+  ],
+  "panels": [
+    {"name": "annotations", "position": "bottom"}
+  ]
+}
