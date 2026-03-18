@@ -26,19 +26,23 @@ end
 
 -- Check if text contains an annotation tag, return tag and description or nil
 local function match_tag(text)
-  -- Try each tag individually for simpler matching
   local text_upper = text:upper()
   for _, tag in ipairs(tags) do
-    local pos = text_upper:find("%f[%w]" .. tag .. "%f[%W]")
+    -- Find the tag with simple find (plain text search)
+    local pos = text_upper:find(tag, 1, true)
     if pos then
-      -- Extract the description after the tag
-      local after = text:sub(pos + #tag)
-      -- Strip leading colons and whitespace
-      local desc = after:match("^[:%s]*(.*)")
-      if desc then
-        desc = desc:match("^%s*(.-)%s*$") -- trim
+      -- Check it's at a word boundary (not preceded by a letter)
+      local before = pos > 1 and text_upper:sub(pos - 1, pos - 1) or " "
+      if not before:match("[A-Z]") then
+        -- Extract the description after the tag
+        local after = text:sub(pos + #tag)
+        -- Strip leading colons and whitespace
+        local desc = after:match("^[:%s]*(.*)")
+        if desc then
+          desc = desc:match("^%s*(.-)%s*$") -- trim
+        end
+        return tag, desc or ""
       end
-      return tag, desc or ""
     end
   end
   return nil, nil
